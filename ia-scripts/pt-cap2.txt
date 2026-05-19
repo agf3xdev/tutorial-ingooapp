@@ -1,0 +1,27 @@
+Bem-vindo ao capítulo dois. Aqui vamos detalhar a configuração do comerciante, a gestão de dispositivos, os anúncios e a gestão de pedidos.
+
+Começando pelo cadastro avançado do comerciante. Após a descrição, configure os dias e horários de funcionamento. É fundamental que esses horários reflitam exatamente o funcionamento do estabelecimento, porque os clientes enxergam essa informação no mapa público da Ingoo e decidem se podem alugar um power bank naquele momento.
+
+Logo abaixo, insira o endereço completo. O sistema posiciona automaticamente um pino no mapa, que aparece também no site público da Ingoo.
+
+Em seguida, configure os valores financeiros. No campo Depósito, informe o valor da caução — atualmente cento e nove reais e noventa centavos. No campo Taxa de aluguel, defina o preço por meia hora ou por hora. E no Tempo gratuito, defina a janela inicial sem cobrança: geralmente cinco minutos, para permitir que o cliente devolva um power bank com defeito e alugue outro sem custo.
+
+No bloco "Info do Dispositivo", você vincula a máquina ao comerciante. Cole o ID da máquina, que fica gravado na traseira do equipamento, e clique em Adicionar. Caso você não tenha o código, peça ao motoboy que envie o QR Code e use a tela "Gestão de QR Code" para resolver: digite o código, tecle Enter e o sistema retorna o identificador interno.
+
+No bloco "Info do Admin", crie o perfil do administrador do comerciante. É ele quem vai receber os repasses automáticos. Preencha nome, CPF do responsável, telefone, senha, tipo de chave PIX e a chave PIX. Ao fim de cada mês, o sistema calcula todos os aluguéis realizados na máquina e dispara o PIX automaticamente para essa chave.
+
+Depois, preencha a Info da Equipe, atribuindo o gerente de vendas e o gerente de operações responsáveis. E adicione as tags do comerciante — por exemplo, zona sul — para que ele apareça corretamente nos filtros de pedidos.
+
+Passando para a "Gestão de Dispositivos", você encontra a lista de todas as máquinas vinculadas, com número do gabinete, quantidade de slots, status, comerciante e administrador. O filtro de status permite isolar máquinas online, offline ou em manutenção, e o botão Exportar gera uma planilha com todas as máquinas e o tempo offline de cada uma — base para priorização de visitas técnicas.
+
+Dentro dos detalhes da máquina, você tem acesso ao log de execução, que registra cada vez que a máquina ficou offline ou voltou online. Esse log é essencial para resolver disputas financeiras com clientes. O registro de manutenção mostra as retiradas automáticas e manuais. E no topo estão os comandos remotos: reiniciar app, reiniciar máquina, desvincular loja. No bloco Power Banks, você pode ejetar um power bank específico ou todos de uma vez, útil para os técnicos testarem a máquina em campo.
+
+O módulo de Anúncios permite trocar o conteúdo exibido no display que fica sobre cada totem. Faça o upload de um vídeo ou imagem, crie um grupo de anúncios, vincule o anúncio ao grupo, e em Lista de Dispositivos, vincule o grupo à máquina desejada.
+
+Finalmente, a "Gestão de Pedidos". Aqui estão todos os aluguéis da plataforma. Os status possíveis são: concluído e devolvido; em uso; ou não devolvido. Ao abrir os detalhes, você vê apelido do cliente, número do pedido, comerciante de retirada, comerciante de devolução, tempo de aluguel e número do gabinete que identifica a máquina exata.
+
+Os filtros são poderosos: busque por telefone do cliente para ver todo o histórico dele; por nome do comerciante; por status; por tag de zona; por tipo de comerciante; por intervalo de datas. O botão Exportar gera a planilha com o resultado filtrado.
+
+No fim dessa tela, há o menu Gestão de Falhas, usado para acompanhar problemas operacionais registrados no sistema.
+
+Isso conclui o capítulo dois. No próximo, veremos gestão de funcionários, financeiro e atendimento.

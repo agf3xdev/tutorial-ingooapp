@@ -1,0 +1,15 @@
+Chapter three: staff management, finance and customer support.
+
+The Staff Management menu starts with Role Management. Here you define internal positions — for example IT, Marketing, Administrative. When you add a role, provide the role name, the headcount for that role in the company, and a short description. Then click Assign Menus and pick exactly which menus this role can access. Confirm to save.
+
+Next, go to User Management. Here you create each employee's individual profile. Fill in name, phone and password — you can use a default password, which the employee can change later. Define the employment type, regular or temporary, and select the Role Name, which is the role you created on the previous screen. After confirming, send the employee their login, which is the phone number, and the password.
+
+Moving to Financial Management, you find the Power Bank Orders screen, which is a summarized view of the orders, without exposing every detail. This is useful for granting access to collaborators who only need the financial view, without the full operational detail. The Wallet screen centralizes the financial movements — its access is more restricted and should be discussed with supervisors before configuration.
+
+In the Customer and Merchant Support menu, feedbacks are centralized. The Merchant Feedback comes from the merchant's dedicated portal, where they share their opinion about Ingoo. The User Feedback comes from the public site, where the end customer submits their review. For each feedback the system offers options to copy the contact phone number and reach the customer via WhatsApp or phone call to resolve the issue.
+
+Finally, in Settings, you change your own account password.
+
+The menus that were not demonstrated in this tutorial contain more sensitive information and are accessible only to supervisors.
+
+That concludes the full Ingoo back-office video class. The supporting PDF gathers every module in detail, with screenshots and business rules, and is available for download.

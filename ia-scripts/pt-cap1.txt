@@ -1,0 +1,15 @@
+Olá! Este é o tutorial oficial do sistema Ingoo. Neste primeiro capítulo, você vai conhecer o painel principal e a gestão de comerciantes.
+
+Ao entrar no sistema, a primeira tela é o painel principal. No topo você visualiza três cards com os totais de comerciantes, usuários e power banks ativos. Logo abaixo, aparecem os rankings: top dez comerciantes por região e top dez comerciantes individuais. Em seguida, o total de pedidos e valores, segmentado por região e por comerciante.
+
+Descendo a tela, você encontra o bloco "Detalhes do Fluxo", que mostra os valores gerados diariamente pelos aluguéis de power banks. E o bloco "Empréstimo e Devolução", com o número de empréstimos e devoluções por dia.
+
+Uma regra importante: se o cliente não devolver o power bank após o aluguel, o saldo depositado como caução é integralmente consumido, e o power bank passa a ser propriedade do cliente. Caso ele devolva depois em outra máquina da rede, recebe o reembolso da caução.
+
+No próximo menu, "Gestão de Comerciantes", temos a lista de comerciantes. Ela concentra todos os parceiros cadastrados. No topo, um campo de busca por nome, e à direita, o botão Adicionar para criar um novo parceiro.
+
+Para cadastrar um novo comerciante, selecione o tipo "Comerciante Regular" e faça o upload das três fotos obrigatórias: fachada, interior do estabelecimento e local onde a máquina foi instalada. Essas fotos são coletadas pelos motoboys técnicos e pelos gerentes regionais durante a prospecção.
+
+Em seguida, preencha nome do comerciante, CNPJ, telefone, tipo de local e uma descrição breve. Ao clicar em Confirmar, o comerciante é criado e já aparece na lista.
+
+Isso encerra o primeiro capítulo. No próximo, entraremos na configuração detalhada do comerciante, na gestão de dispositivos e na gestão de pedidos.

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title">Ingoo — Tutorial do Sistema</title>
+<meta name="description" data-i18n="desc" content="Vídeo aula completa do back-office Ingoo.">
+<meta property="og:title" content="Ingoo — Tutorial">
+<meta property="og:image" content="/brand/logo-ingoo.png">
+<link rel="icon" href="/brand/logo-mark.png">
+<meta name="theme-color" content="#F37228">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0A0A0A; --bg-2:#141414; --bg-3:#1A1A1A;
+  --orange:#F37228; --orange-2:#D95F15; --orange-soft:rgba(243,114,40,0.12);
+  --text:#F5F5F0; --text-dim:#9A9A94; --text-2:#E0E0E0;
+  --border:rgba(255,255,255,0.08); --radius:14px; --radius-lg:22px; --max:1140px;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: 'Inter','Noto Sans SC', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+html[data-lang="zh"] body { font-family: 'Noto Sans SC','Inter', system-ui, sans-serif; }
+a { color: var(--orange); text-decoration: none; }
+a:hover { color: #ff8a42; }
+img { max-width: 100%; display: block; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+.brand img { height: 28px; width: auto; }
+.brand-badge { color:var(--text-dim); font-weight:500; font-size:14px; padding-left:10px; border-left:1px solid var(--border); margin-left:4px; }
+.nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--text-dim); }
+.nav-links a { color: var(--text-dim); font-weight: 500; }
+.nav-links a:hover { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.lang { position: relative; }
+.lang-btn { display:inline-flex; align-items:center; gap:8px; padding: 8px 14px; border-radius: 999px; background: transparent; color: var(--text); border: 1px solid var(--border); cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; }
+.lang-btn:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.16); }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; min-width: 170px; padding: 6px; display: none; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.lang-menu.open { display: block; }
+.lang-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--text-2); }
+.lang-opt:hover { background: rgba(243,114,40,0.12); color: var(--text); }
+.lang-opt.active { background: var(--orange-soft); color: var(--orange); }
+.lang-opt .flag { width: 22px; height: 16px; border-radius: 3px; display:inline-block; overflow:hidden; position: relative; }
+.flag-pt { background:#009739; }
+.flag-pt::before { content:""; position:absolute; inset:0; margin:auto; width:14px; height:10px; background:#FEDF00; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.flag-pt::after { content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:5px; height:5px; border-radius:50%; background:#002776; }
+.flag-en { background: linear-gradient(180deg, #012169 33%, #FFFFFF 33% 66%, #C8102E 66%); }
+.flag-zh { background: #DE2910; }
+.flag-zh::after { content:"★"; color:#FFDE00; position:absolute; top:0; left:3px; font-size:10px; line-height:16px; }
+
+.btn { display:inline-flex; align-items:center; gap:8px; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 1px solid transparent; transition: all 0.2s; cursor: pointer; font-family: inherit; }
+.btn-primary { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-2) 100%); color: white; box-shadow: 0 6px 24px rgba(243,114,40,0.35); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(243,114,40,0.5); color: white; }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+.hero { position: relative; overflow: hidden; padding: 96px 0 72px; background:
+  radial-gradient(ellipse at 10% 0%, rgba(243,114,40,0.18) 0%, transparent 50%),
+  radial-gradient(ellipse at 90% 50%, rgba(224,24,90,0.08) 0%, transparent 50%), var(--bg); }
+.hero::after { content:""; position:absolute; inset:0; background-image:
+  linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events:none; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-logo { height: 80px; width: auto; margin-bottom: 36px; filter: drop-shadow(0 8px 24px rgba(243,114,40,0.35)); }
+@media (max-width: 640px) { .hero-logo { height: 60px; } }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; padding: 6px 14px; border-radius: 999px; background: var(--orange-soft); border: 1px solid rgba(243,114,40,0.28); color: var(--orange); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 28px; }
+.eyebrow .pulse { width:6px; height:6px; border-radius:999px; background: var(--orange); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(243,114,40,0.6); } 70% { box-shadow: 0 0 0 8px rgba(243,114,40,0); } 100% { box-shadow: 0 0 0 0 rgba(243,114,40,0); } }
+.hero h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 800; }
+.hero h1 span { background: linear-gradient(135deg, var(--orange) 0%, #ff9a5a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 680px; margin: 0 0 36px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.meta { display: flex; gap: 28px; margin-top: 48px; flex-wrap: wrap; }
+.meta .m { display: flex; flex-direction: column; gap: 4px; }
+.meta .m b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.meta .m span { font-size: 13px; color: var(--text-dim); }
+
+section { padding: 80px 0; }
+.sec-head { text-align: center; margin-bottom: 56px; }
+.sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700; }
+.sec-head p { color: var(--text-dim); font-size: 16px; max-width: 620px; margin: 0 auto; }
+
+.chapters { display: grid; gap: 48px; }
+.chapter { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; scroll-margin-top: 90px; }
+.chapter-head { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 22px 28px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(243,114,40,0.05), transparent); }
+.chip { display: inline-flex; align-items:center; justify-content: center; min-width: 56px; height: 44px; padding: 0 14px; border-radius: 12px; background: linear-gradient(135deg, var(--orange), var(--orange-2)); color: white; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.chapter-head h3 { margin: 0; font-size: 22px; letter-spacing: -0.01em; font-weight: 700; }
+.chapter-head .dur { font-size: 13px; color: var(--text-dim); }
+.chapter-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; }
+@media (max-width: 900px) { .chapter-body { grid-template-columns: 1fr; } }
+.player { background: black; aspect-ratio: 16/9; }
+.player video { width: 100%; height: 100%; display:block; background:#000; }
+.topics { padding: 28px 32px; }
+.topics h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); margin: 0 0 14px; font-weight: 700; }
+.topics ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.topics li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.topics li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); transform: rotate(45deg); }
+
+.pdf-card { background: linear-gradient(135deg, rgba(243,114,40,0.08), rgba(224,24,90,0.04)); border: 1px solid rgba(243,114,40,0.25); border-radius: var(--radius-lg); padding: 44px; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+@media (max-width: 760px) { .pdf-card { grid-template-columns: 1fr; text-align: center; } }
+.pdf-icon { width: 72px; height: 88px; border-radius: 10px; background: linear-gradient(135deg, var(--orange), var(--orange-2)); display:flex; align-items:flex-end; justify-content:center; color: white; font-weight: 800; font-size: 14px; padding-bottom: 10px; box-shadow: 0 12px 32px rgba(243,114,40,0.3); }
+.pdf-card h3 { margin: 0 0 6px; font-size: 22px; }
+.pdf-card p { margin: 0; color: var(--text-dim); font-size: 15px; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 800px) { .features { grid-template-columns: 1fr; } }
+.feature { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.feature .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--orange-soft); color: var(--orange); display:flex; align-items:center; justify-content:center; margin-bottom: 16px; font-size: 22px; font-weight: 800; }
+.feature h4 { margin: 0 0 8px; font-size: 16px; }
+.feature p { margin: 0; color: var(--text-dim); font-size: 14px; line-height: 1.55; }
+
+footer { border-top: 1px solid var(--border); padding: 40px 0 30px; color: var(--text-dim); font-size: 13px; }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.foot a { color: var(--text-dim); }
+.foot a:hover { color: var(--orange); }
+
+@media (max-width: 720px) { .nav-links { display: none; } }
+::selection { background: rgba(243,114,40,0.35); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Ingoo">
+      <img src="brand/logo-mark.png" alt="Ingoo">
+      <span class="brand-badge" data-i18n="nav.badge">Tutorial</span>
+    </a>
+    <div class="nav-links">
+      <a href="#ia" data-i18n="nav.ia">Capítulos</a>
+      <a href="#material" data-i18n="nav.material">Material</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="lang-btn" id="langBtn" aria-label="Language">
+          <span class="flag flag-pt" id="langFlag"></span>
+          <span id="langLabel">PT</span>
+          <span style="opacity:0.5">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-opt" data-l="pt"><span class="flag flag-pt"></span> Português</div>
+          <div class="lang-opt" data-l="en"><span class="flag flag-en"></span> English</div>
+          <div class="lang-opt" data-l="zh"><span class="flag flag-zh"></span> 中文</div>
+        </div>
+      </div>
+      <a href="#ia" class="btn btn-primary" data-i18n="nav.cta">▶ Começar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero-inner">
+    <img src="brand/logo-ingoo.png" alt="INGOO Everywhere" class="hero-logo">
+    <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">Vídeo aula · Back-office Oficial</span></div>
+    <h1 data-i18n-html="hero.title">Domine o sistema <span>Ingoo</span> em menos de 30 minutos.</h1>
+    <p class="lead" data-i18n="hero.lead">Tutorial oficial do back-office da Ingoo. Três capítulos sequenciais, navegação estruturada e documentação técnica completa para consulta rápida.</p>
+    <div class="hero-actions">
+      <a href="#ia" class="btn btn-primary" data-i18n="hero.ctaPrimary">▶ Assistir (9 min)</a>
+      <a href="#material" class="btn btn-ghost" data-i18n="hero.ctaPdf">📄 Material PDF</a>
+    </div>
+    <div class="meta">
+      <div class="m"><b>9 min</b><span data-i18n="meta.content">de conteúdo</span></div>
+      <div class="m"><b>3</b><span data-i18n="meta.chapters">capítulos</span></div>
+      <div class="m"><b>26</b><span data-i18n="meta.modules">módulos documentados</span></div>
+      <div class="m"><b>3</b><span data-i18n="meta.langs">idiomas</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="ia">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow" style="margin-bottom:14px;"><span class="pulse"></span> <span data-i18n="ia.eyebrow">Versão IA · Narração limpa</span></div>
+      <h2 data-i18n="ia.title">Vídeo aula reconstruída por IA</h2>
+      <p data-i18n="ia.lead">Versão enxuta com roteiro reescrito e narração neural. Ideal para revisão rápida e onboarding.</p>
+    </div>
+    <div class="chapters">
+      <article class="chapter" id="ia-1">
+        <div class="chapter-head">
+          <div class="chip">IA 01</div>
+          <h3 data-i18n="ia.c1.title">Painel Principal & Comerciantes</h3>
+          <span class="dur" data-i18n="ia.c1.dur">2 min 13 s</span>
+        </div>
+        <div class="chapter-body">
+          <div class="player"><video controls preload="metadata" playsinline poster="brand/logo-mark.png" data-src-pattern="videos-ia/{lang}-ia-cap1.mp4"></video></div>
+          <div class="topics">
+            <h4 data-i18n="ia.summaryLabel">Resumo narrado</h4>
+            <ul data-i18n-list="ia.c1.topics"></ul>
+          </div>
+        </div>
+      </article>
+      <article class="chapter" id="ia-2">
+        <div class="chapter-head">
+          <div class="chip">IA 02</div>
+          <h3 data-i18n="ia.c2.title">Dispositivos, Anúncios & Pedidos</h3>
+          <span class="dur" data-i18n="ia.c2.dur">4 min 38 s</span>
+        </div>
+        <div class="chapter-body">
+          <div class="player"><video controls preload="metadata" playsinline poster="brand/logo-mark.png" data-src-pattern="videos-ia/{lang}-ia-cap2.mp4"></video></div>
+          <div class="topics">
+            <h4 data-i18n="ia.summaryLabel">Resumo narrado</h4>
+            <ul data-i18n-list="ia.c2.topics"></ul>
+          </div>
+        </div>
+      </article>
+      <article class="chapter" id="ia-3">
+        <div class="chapter-head">
+          <div class="chip">IA 03</div>
+          <h3 data-i18n="ia.c3.title">Funcionários, Financeiro & Atendimento</h3>
+          <span class="dur" data-i18n="ia.c3.dur">2 min 30 s</span>
+        </div>
+        <div class="chapter-body">
+          <div class="player"><video controls preload="metadata" playsinline poster="brand/logo-mark.png" data-src-pattern="videos-ia/{lang}-ia-cap3.mp4"></video></div>
+          <div class="topics">
+            <h4 data-i18n="ia.summaryLabel">Resumo narrado</h4>
+            <ul data-i18n-list="ia.c3.topics"></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="material">
+  <div class="container">
+    <div class="pdf-card">
+      <div class="pdf-icon">PDF</div>
+      <div>
+        <h3 data-i18n="pdf.title">Documentação Funcional Completa</h3>
+        <p data-i18n="pdf.lead">26 módulos detalhados com objetivo, funcionalidades, regras de negócio, screenshots e transcrição do tutorial.</p>
+      </div>
+      <a href="docs/Ingoo-Sistema-Documentacao.pdf" class="btn btn-primary" download data-i18n="pdf.cta">📄 Baixar PDF (21 MB)</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-head">
+      <h2 data-i18n="feat.title">O que está coberto</h2>
+      <p data-i18n="feat.lead">Todo o ciclo operacional do back-office, passo a passo.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="ico">◆</div><h4 data-i18n="feat.f1.t">Comerciantes & Máquinas</h4><p data-i18n="feat.f1.d">Cadastro, vinculação de dispositivos, horários, tags e equipe responsável.</p></div>
+      <div class="feature"><div class="ico">◆</div><h4 data-i18n="feat.f2.t">Pedidos & Financeiro</h4><p data-i18n="feat.f2.d">Gestão de aluguéis, caução, reembolsos, repasses PIX e filtros por zona e data.</p></div>
+      <div class="feature"><div class="ico">◆</div><h4 data-i18n="feat.f3.t">Operação & Suporte</h4><p data-i18n="feat.f3.d">Log de máquinas, manutenções, anúncios nos displays e canais de feedback.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div data-i18n="foot.credit">© 2026 Ingoo. Tutorial compilado pela Agência F3X.</div>
+    <div><a href="docs/Ingoo-Sistema-Documentacao.pdf" download data-i18n="foot.pdf">Baixar PDF</a> · <a href="#top" data-i18n="foot.back">Início</a></div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  pt: { title:"Ingoo — Tutorial do Sistema", desc:"Vídeo aula completa do back-office Ingoo.",
+    "nav.badge":"Tutorial","nav.ia":"Capítulos","nav.material":"Material","nav.cta":"▶ Começar",
+    "hero.eyebrow":"Vídeo aula · Back-office Oficial",
+    "hero.title":'Domine o sistema <span>Ingoo</span> em menos de 30 minutos.',
+    "hero.lead":"Tutorial oficial do back-office da Ingoo. Três capítulos sequenciais, narração neural em três idiomas e documentação técnica completa para consulta rápida.",
+    "hero.ctaPrimary":"▶ Assistir (9 min)","hero.ctaPdf":"📄 Material PDF",
+    "meta.content":"de conteúdo","meta.chapters":"capítulos","meta.modules":"módulos documentados","meta.langs":"idiomas",
+    "ia.eyebrow":"Versão IA · Narração limpa","ia.title":"Vídeo aula reconstruída por IA",
+    "ia.lead":"Versão enxuta com roteiro reescrito e narração neural. Ideal para revisão rápida e onboarding.",
+    "ia.summaryLabel":"Resumo narrado",
+    "ia.c1.title":"Painel Principal & Comerciantes","ia.c1.dur":"2 min 13 s",
+    "ia.c1.topics":["Panorama do painel: comerciantes, usuários e power banks.","Top 10 regional e individual.","Detalhes do fluxo e empréstimos / devoluções.","Regra da caução não devolvida.","Lista de comerciantes — busca, adicionar, editar.","Cadastro de novo parceiro."],
+    "ia.c2.title":"Dispositivos, Anúncios & Pedidos","ia.c2.dur":"4 min 38 s",
+    "ia.c2.topics":["Horários, endereço e configuração financeira.","Vinculação via ID da máquina ou QR Code.","Perfil do admin e repasse PIX automático.","Equipe responsável e tags de zona.","Gestão de dispositivos, log, manutenção, comandos remotos.","Anúncios no display das máquinas.","Gestão de pedidos — filtros e exportação."],
+    "ia.c3.title":"Funcionários, Financeiro & Atendimento","ia.c3.dur":"2 min 30 s",
+    "ia.c3.topics":["Funções (roles) e permissões granulares.","Cadastro de usuários internos.","Pedido de Power Bank e carteira.","Feedback de comerciante e de usuário final.","Configurações pessoais."],
+    "pdf.title":"Documentação Funcional Completa",
+    "pdf.lead":"26 módulos detalhados com objetivo, funcionalidades, regras de negócio, screenshots e transcrição do tutorial.",
+    "pdf.cta":"📄 Baixar PDF (21 MB)",
+    "feat.title":"O que está coberto","feat.lead":"Todo o ciclo operacional do back-office, passo a passo.",
+    "feat.f1.t":"Comerciantes & Máquinas","feat.f1.d":"Cadastro, vinculação de dispositivos, horários, tags e equipe responsável.",
+    "feat.f2.t":"Pedidos & Financeiro","feat.f2.d":"Gestão de aluguéis, caução, reembolsos, repasses PIX e filtros por zona e data.",
+    "feat.f3.t":"Operação & Suporte","feat.f3.d":"Log de máquinas, manutenções, anúncios nos displays e canais de feedback.",
+    "foot.credit":"© 2026 Ingoo. Tutorial compilado pela Agência F3X.","foot.pdf":"Baixar PDF","foot.back":"Início"
+  },
+  en: { title:"Ingoo — System Tutorial", desc:"Complete video class of the Ingoo back-office.",
+    "nav.badge":"Tutorial","nav.ia":"Chapters","nav.material":"Material","nav.cta":"▶ Start",
+    "hero.eyebrow":"Video Class · Official Back-office",
+    "hero.title":'Master the <span>Ingoo</span> system in under 30 minutes.',
+    "hero.lead":"Official Ingoo back-office tutorial. Three sequential chapters, neural narration in three languages and complete technical documentation for quick reference.",
+    "hero.ctaPrimary":"▶ Watch (9 min)","hero.ctaPdf":"📄 PDF material",
+    "meta.content":"of content","meta.chapters":"chapters","meta.modules":"modules documented","meta.langs":"languages",
+    "ia.eyebrow":"AI Version · Clean Narration","ia.title":"Video class reconstructed by AI",
+    "ia.lead":"Streamlined version with rewritten script and neural narration. Ideal for quick review and onboarding.",
+    "ia.summaryLabel":"Narrated summary",
+    "ia.c1.title":"Main Dashboard & Merchants","ia.c1.dur":"2 min 13 s",
+    "ia.c1.topics":["Dashboard overview: merchants, users and power banks.","Regional and individual top 10.","Flow details and loans / returns.","The unreturned-deposit rule.","Merchant list — search, add, edit.","Registering a new partner."],
+    "ia.c2.title":"Devices, Ads & Orders","ia.c2.dur":"4 min 38 s",
+    "ia.c2.topics":["Hours, address and financial settings.","Machine linking via ID or QR Code.","Admin profile and automatic PIX transfer.","Responsible team and zone tags.","Device management, log, maintenance, remote commands.","Ads on machine displays.","Order management — filters and export."],
+    "ia.c3.title":"Staff, Finance & Support","ia.c3.dur":"2 min 30 s",
+    "ia.c3.topics":["Roles and granular permissions.","Internal user registration.","Power bank orders and wallet.","Merchant and end-user feedback.","Personal settings."],
+    "pdf.title":"Complete Functional Documentation",
+    "pdf.lead":"26 detailed modules with objective, functionality, business rules, screenshots and tutorial transcription.",
+    "pdf.cta":"📄 Download PDF (21 MB)",
+    "feat.title":"What is covered","feat.lead":"The full operational cycle of the back-office, step by step.",
+    "feat.f1.t":"Merchants & Machines","feat.f1.d":"Registration, device linking, hours, tags and responsible team.",
+    "feat.f2.t":"Orders & Finance","feat.f2.d":"Rental management, deposit, refunds, PIX transfers and filters by zone and date.",
+    "feat.f3.t":"Operations & Support","feat.f3.d":"Machine log, maintenance, display ads and feedback channels.",
+    "foot.credit":"© 2026 Ingoo. Tutorial compiled by Agência F3X.","foot.pdf":"Download PDF","foot.back":"Top"
+  },
+  zh: { title:"Ingoo — 系统教程", desc:"Ingoo 后台完整视频课程。",
+    "nav.badge":"教程","nav.ia":"章节","nav.material":"资料","nav.cta":"▶ 开始",
+    "hero.eyebrow":"视频课程 · 后台官方教程",
+    "hero.title":'在 30 分钟内掌握 <span>Ingoo</span> 系统。',
+    "hero.lead":"Ingoo 后台官方教程。三个连续章节，三种语言的神经语音配音，完整的技术文档便于快速查阅。",
+    "hero.ctaPrimary":"▶ 观看（9 分钟）","hero.ctaPdf":"📄 PDF 资料",
+    "meta.content":"时长","meta.chapters":"章节","meta.modules":"已记录模块","meta.langs":"语言",
+    "ia.eyebrow":"AI 版本 · 清晰配音","ia.title":"AI 重构的视频课程",
+    "ia.lead":"剧本重写、神经语音配音的精简版本。适合快速回顾与新人培训。",
+    "ia.summaryLabel":"旁白摘要",
+    "ia.c1.title":"主仪表板与商户","ia.c1.dur":"2 分 13 秒",
+    "ia.c1.topics":["仪表板总览：商户、用户、充电宝。","地区排名与个人前十。","流水明细与借出归还。","未归还押金规则。","商户列表——搜索、添加、编辑。","注册新合作伙伴。"],
+    "ia.c2.title":"设备、广告与订单","ia.c2.dur":"4 分 38 秒",
+    "ia.c2.topics":["营业时间、地址与财务配置。","通过 ID 或二维码绑定机器。","管理员档案与 PIX 自动转账。","责任团队与区域标签。","设备管理、日志、维护、远程命令。","机器屏幕广告。","订单管理——筛选与导出。"],
+    "ia.c3.title":"员工、财务与客服","ia.c3.dur":"2 分 30 秒",
+    "ia.c3.topics":["角色与精细权限。","内部用户注册。","充电宝订单与钱包。","商户与终端用户反馈。","个人设置。"],
+    "pdf.title":"完整功能文档","pdf.lead":"26 个详细模块，包含目标、功能、业务规则、截图和教程转录。",
+    "pdf.cta":"📄 下载 PDF（21 MB）",
+    "feat.title":"课程涵盖","feat.lead":"后台完整运营周期，逐步讲解。",
+    "feat.f1.t":"商户与机器","feat.f1.d":"注册、设备绑定、营业时间、标签与负责团队。",
+    "feat.f2.t":"订单与财务","feat.f2.d":"租赁管理、押金、退款、PIX 转账、按区域与日期筛选。",
+    "feat.f3.t":"运营与支持","feat.f3.d":"机器日志、维护、屏幕广告与反馈渠道。",
+    "foot.credit":"© 2026 Ingoo. 由 Agência F3X 编制。","foot.pdf":"下载 PDF","foot.back":"顶部"
+  }
+};
+
+const LANG_META = { pt:{label:"PT",htmlLang:"pt-BR",flagClass:"flag-pt"}, en:{label:"EN",htmlLang:"en",flagClass:"flag-en"}, zh:{label:"中文",htmlLang:"zh-CN",flagClass:"flag-zh"} };
+
+function applyLang(lang) {
+  if (!I18N[lang]) lang = "pt";
+  const dict = I18N[lang];
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.setAttribute("lang", LANG_META[lang].htmlLang);
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] == null) return;
+    if (el.tagName === "META") el.setAttribute("content", dict[k]);
+    else if (el.tagName === "TITLE") el.textContent = dict[k];
+    else el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-list]").forEach(ul => {
+    const k = ul.getAttribute("data-i18n-list");
+    const arr = dict[k];
+    if (!Array.isArray(arr)) return;
+    ul.innerHTML = arr.map(t => `<li>${t}</li>`).join("");
+  });
+  document.querySelectorAll("video[data-src-pattern]").forEach(v => {
+    const pattern = v.getAttribute("data-src-pattern");
+    const newSrc = pattern.replace("{lang}", lang);
+    v.pause();
+    v.innerHTML = `<source src="${newSrc}" type="video/mp4">`;
+    v.load();
+  });
+  const meta = LANG_META[lang];
+  document.getElementById("langLabel").textContent = meta.label;
+  document.getElementById("langFlag").className = "flag " + meta.flagClass;
+  document.querySelectorAll(".lang-opt").forEach(o => o.classList.toggle("active", o.dataset.l === lang));
+  try { localStorage.setItem("ingoo.lang", lang); } catch (e) {}
+}
+
+function detectLang() {
+  try { const saved = localStorage.getItem("ingoo.lang"); if (saved && I18N[saved]) return saved; } catch (e) {}
+  const nav = (navigator.language || "pt").toLowerCase();
+  if (nav.startsWith("zh")) return "zh";
+  if (nav.startsWith("en")) return "en";
+  return "pt";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyLang(detectLang());
+  const btn = document.getElementById("langBtn");
+  const menu = document.getElementById("langMenu");
+  btn.addEventListener("click", (e) => { e.stopPropagation(); menu.classList.toggle("open"); });
+  document.addEventListener("click", () => menu.classList.remove("open"));
+  document.querySelectorAll(".lang-opt").forEach(o => {
+    o.addEventListener("click", () => { applyLang(o.dataset.l); menu.classList.remove("open"); });
+  });
+});
+</script>
+
+</body>
+</html>

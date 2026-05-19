@@ -1,0 +1,27 @@
+Welcome to chapter two. Here we will detail advanced merchant configuration, device management, advertisements, and order management.
+
+Let's start with the advanced merchant setup. After the description, you configure the operating days and hours. This must match exactly when the merchant is open, because customers see this information on the Ingoo public map and decide whether they can rent a power bank at that moment.
+
+Next, enter the full address. The system automatically drops a pin on the map, which is also published on the Ingoo public website.
+
+Now the financial settings. In the Deposit field, enter the security deposit amount — currently one hundred and nine reais and ninety cents. In Rental Fee, define the price per half hour or per full hour. In Free Time, define the initial window without charging — typically five minutes, giving the customer a chance to return a defective power bank and rent another one at no cost.
+
+In the Device Info block, you link a machine to this merchant. Paste the machine ID, which is engraved on the back of the device, and click Add. If you don't have the ID, ask the technician to send the QR code and use the QR Code Management screen: type the code, press Enter, and the system returns the internal identifier.
+
+In the Admin Info block, create the merchant's administrator profile. This is who will receive the automatic transfers. Fill in name, responsible party's tax ID, phone number, password, PIX key type and the PIX key itself. At the end of every month, the system calculates all rentals made on the machine and dispatches the PIX transfer automatically.
+
+Then fill in the Team Info, assigning the responsible sales manager and operations manager. And add tags to the merchant — for example, "south zone" — so it appears correctly in the order filters.
+
+Moving on to Device Management, you find the full list of machines linked to the system, with cabinet number, slot count, status, merchant and administrator. The status filter lets you isolate online, offline or in-maintenance machines, and the Export button generates a spreadsheet with every machine and its offline duration — the basis for prioritizing technical visits.
+
+Inside the machine details, you have access to the execution log, which registers every time the machine went offline or came back online. This log is essential to resolve billing disputes. The maintenance log shows automatic and manual battery removals. At the top, the remote commands: restart app, restart machine, unlink store. In the Power Banks block, you can eject a specific power bank or all of them at once, which is useful for technicians testing the machine on site.
+
+The Advertisement module lets you change the content displayed on the screen above each machine. Upload a video or image, create an ad group, link the ad to the group, and in the Device List, link that group to the desired machine.
+
+Finally, Order Management. Here you see every rental on the platform. Possible statuses are: completed and returned; in use; or not returned. Inside order details you see customer nickname, order number, pickup merchant, return merchant, rental time and the cabinet number that identifies the exact machine.
+
+Filters are powerful: search by customer phone to see their entire history; by merchant name; by status; by zone tag; by merchant type; by date range. The Export button generates the spreadsheet of filtered results.
+
+At the bottom of this screen, the Failure Management menu tracks operational problems registered by the system.
+
+That wraps up chapter two. Next we cover staff, finance and customer support.

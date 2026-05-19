@@ -1,0 +1,27 @@
+services:
+  ingoo-tutorial:
+    image: nginx:alpine
+    container_name: ingoo-tutorial
+    restart: unless-stopped
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.ingoo-tutorial.rule=Host(`tutorial.ingooapp.com.br`) || Host(`tutorial.superappingoo.com.br`)
+      - traefik.http.routers.ingoo-tutorial.entrypoints=https
+      - traefik.http.routers.ingoo-tutorial.tls=true
+      - traefik.http.routers.ingoo-tutorial.tls.certresolver=letsencrypt
+      - traefik.http.routers.ingoo-tutorial.service=ingoo-tutorial
+      - traefik.http.services.ingoo-tutorial.loadbalancer.server.port=80
+      - traefik.http.routers.ingoo-tutorial-http.rule=Host(`tutorial.ingooapp.com.br`) || Host(`tutorial.superappingoo.com.br`)
+      - traefik.http.routers.ingoo-tutorial-http.entrypoints=http
+      - traefik.http.routers.ingoo-tutorial-http.middlewares=redirect-to-https
+      - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+
+networks:
+  coolify:
+    external: true

@@ -1,0 +1,15 @@
+Capítulo três: gestão de funcionários, gestão financeira e atendimento.
+
+O menu "Gestão de Funcionário" começa em Gestão de Funções. Aqui você define os cargos internos — por exemplo: TI, Marketing, Administrativo. Ao adicionar uma função, preencha o nome do cargo, o número de pessoas que ocupam esse papel na empresa e uma descrição breve. Em seguida, clique em Atribuir Menu e selecione exatamente quais menus do sistema esse cargo poderá acessar. Confirme para salvar.
+
+Na sequência, entre em Gestão de Usuário. Aqui você cria o perfil individual de cada funcionário. Preencha nome, telefone e senha — você pode usar uma senha padrão, que o funcionário poderá trocar depois. Defina o vínculo empregatício, regular ou temporário, e escolha o Nome do Papel, que é a função criada na tela anterior. Após confirmar, envie ao funcionário o login, que é o número de telefone, e a senha cadastrada.
+
+Passando para a Gestão Financeira, você encontra a tela Pedido de Power Bank, que é uma visão resumida dos pedidos, sem expor todos os detalhes. É útil para conceder acesso a colaboradores que precisam apenas da visão financeira, sem entrar no detalhamento operacional. A tela Carteira concentra as movimentações financeiras — seu acesso é mais restrito e deve ser discutido com os supervisores antes da configuração.
+
+No menu "Atendimento ao Cliente e Comerciante", estão centralizados os feedbacks. O feedback de comerciante vem do portal exclusivo do parceiro, onde ele envia sua opinião sobre o uso da Ingoo. O feedback de usuário vem do site público, onde o cliente final deixa sua avaliação. Para cada feedback, o sistema oferece as opções de copiar o número de contato e chamar o cliente via WhatsApp ou telefone, para resolver o problema.
+
+Por fim, em Configurações, você altera a senha do seu próprio perfil no sistema.
+
+Os menus que não foram demonstrados neste tutorial contêm informações mais sensíveis e são acessíveis apenas a supervisores.
+
+Isso encerra a vídeo-aula completa do back-office Ingoo. O material de apoio em PDF reúne todos os módulos detalhados, com screenshots e regras de negócio, e está disponível para download.

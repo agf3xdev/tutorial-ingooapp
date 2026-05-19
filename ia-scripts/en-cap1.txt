@@ -1,0 +1,15 @@
+Hello, and welcome to the official Ingoo system tutorial. In this first chapter you will get to know the main dashboard and the merchant management area.
+
+When you log into the system, the first screen is the main dashboard. At the top, three cards show the totals for merchants, users and active power banks. Right below them, you see the rankings: top ten merchants by region, and top ten individual merchants. After that, the total number of orders and their values, segmented by region and by merchant.
+
+Scrolling down, you find the Flow Details block, which shows the revenue generated daily by power bank rentals. And the Loans and Returns block, with the number of rentals and returns per day.
+
+An important business rule: if the customer does not return the power bank after renting it, the deposit is fully consumed and the power bank becomes the customer's property. If they later return it at any machine in the network, they receive the deposit back as a refund.
+
+Next menu: Merchant Management, starting with the Merchant List. This screen holds every partner registered in the system. At the top there is a search field by name, and the Add button on the right to create a new partner.
+
+To register a new merchant, pick "Regular Merchant" and upload the three required photos: the storefront, the interior of the establishment, and the spot where the machine was installed. These photos are collected by field technicians and regional managers during prospecting.
+
+Then fill in the merchant name, tax ID, phone number, type of location and a short description. Click Confirm and the merchant appears on the list.
+
+That concludes chapter one. In the next chapter we will go into the detailed merchant configuration, device management and order management.

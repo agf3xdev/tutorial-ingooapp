@@ -1,0 +1,4 @@
+out/
+*.mkv
+*.log
+.DS_Store
